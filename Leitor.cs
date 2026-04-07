@@ -2,192 +2,85 @@ namespace Biblioteca;
 
 public class Leitor
 {
-    public string cpf;
-    public string nome;
-    public byte idade;
-    public string contato;
-    public List<Livro> LivrosLeitor = new List<Livro>();
-    public void AdiconarLivro(Livro livro)
+    // Backing fields (campos de suporte privados)
+    private string _cpf;
+    private string _nome;
+    private byte _idade;
+
+    // Propriedades com validação
+    public string Cpf
     {
-        this.LivrosLeitor.Add(livro);
-    }
-    public void RemoverLivro(Livro livro)
-    {
-        this.LivrosLeitor.Remove(livro);
-    }
-    public void DoarLivro(List<Leitor> leitores)
-    {
-
-
-        Console.WriteLine("Digite o cpf do recebedor");
-        string cpfRecebedor = Console.ReadLine();
-
-        Leitor? recebedor = leitores.Find(x => x.cpf == cpfRecebedor);
-
-
-
-        Console.WriteLine("Digite o nome do livro: ");
-        string livro = Console.ReadLine();
-
-        Livro? livroDoado = this.LivrosLeitor.Find(x => x.Titulo == livro);
-
-        if (recebedor! != null && livroDoado! != null)
+        get => _cpf;
+        set
         {
-            this.RemoverLivro(livroDoado);
-            recebedor.AdiconarLivro(livroDoado);
+            if (string.IsNullOrWhiteSpace(value) || value.Trim().Length != 11)
+                throw new Exception("O CPF deve conter exatamente 11 dígitos.");
+            _cpf = value.Trim();
         }
     }
 
+    public string Nome
+    {
+        get => _nome;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("O nome do leitor não pode estar vazio.");
+            _nome = value.Trim();
+        }
+    }
+
+    public byte Idade
+    {
+        get => _idade;
+        set
+        {
+            if (value <= 0)
+                throw new Exception("A idade deve ser um valor positivo.");
+            _idade = value;
+        }
+    }
+
+    public string Contato { get; set; }
+
+    public List<Livro> LivrosLeitor { get; private set; } = new List<Livro>();
+
+    // Construtores
     public Leitor(string cpf, string nome, byte idade, string contato)
     {
-        this.cpf = cpf;
-        this.nome = nome;
-        this.idade = idade;
-        this.contato = contato;
-    }
-    public Leitor()
-    {
-        this.cpf = string.Empty;
-        this.nome = string.Empty;
-        this.idade = 0;
-        this.contato = string.Empty;
+        this.Cpf = cpf;
+        this.Nome = nome;
+        this.Idade = idade;
+        this.Contato = contato;
     }
 
+    public Leitor() { }
 
-
-    public Leitor CadastroLeitor(List<Leitor> listaDeLeitores)
+    public void AdicionarLivro(Livro livro)
     {
-
-        Console.WriteLine("\n---Cadastro de Leitor---");
-
-        while (true) //Validação do CPF para garantir que o identificador tenha exatamente 11 dígitos
-        {
-            Console.Write("Digite o CPF do leitor (11 dígitos, sem pontuação): ");
-            string cpfDigitado = Console.ReadLine();
-
-
-            if (!string.IsNullOrEmpty(cpfDigitado) && cpfDigitado.Length == 11)
-            {
-
-                bool cpfInvalido = listaDeLeitores.Exists(l => l.cpf == cpfDigitado);
-                if (cpfInvalido)
-                {
-                    Console.WriteLine("CPF já cadastrado! Por favor, insira um CPF diferente.");
-                    continue;
-                }
-                else
-                {
-                    cpf = cpfDigitado;
-                    break;
-                }
-            }
-            Console.WriteLine("CPF Inválido! O identificador deve ter exatamente 11 números.");
-        }
-
-        while (true)
-        {
-            Console.Write("Digite o nome do leitor: ");
-            string entrada = Console.ReadLine();
-
-            if (!string.IsNullOrWhiteSpace(entrada))
-            {
-                nome = entrada;
-                break;
-            }
-            Console.WriteLine("O nome não pode estar vazio!");
-        }
-
-        while (true)
-        {
-            Console.Write("Digite a idade do leitor: ");
-            byte.TryParse(Console.ReadLine(), out byte idadeInserida);
-
-            if (idadeInserida <= 0 || idadeInserida == null)
-            {
-                Console.WriteLine("Insira um valor válido.");
-                continue;
-            }
-            idade = idadeInserida;
-            break;
-        }
-
-        while (true)
-        {
-            Console.Write("Digite o contato do leitor (xx xxxxx-xxxx): ");
-            contato = Console.ReadLine();
-            if (!string.IsNullOrEmpty(contato) && contato.Length == 13)
-            {
-                break;
-            }
-            Console.WriteLine("Contato escrito de forma errada.");
-        }
-        return new Leitor(cpf, nome, idade, contato);
+        if (livro == null)
+            throw new Exception("Não é possível adicionar um livro nulo.");
+        
+        this.LivrosLeitor.Add(livro);
     }
 
-    public static void ListarLeitores(List<Leitor> listaDeLeitores)
+    public void RemoverLivro(Livro livro)
     {
-        if (listaDeLeitores.Count == 0)
-        {
-            Console.WriteLine("\nNenhum leitor cadastrado.");
-            return;
-        }
+        if (!this.LivrosLeitor.Contains(livro))
+            throw new Exception("O livro informado não pertence a este leitor.");
 
-        Console.WriteLine("\n-- Todos os leitores cadastrados --");
-        foreach (var leitor in listaDeLeitores)
-        {
-            leitor.ExibirDetalhes();
-        }
+        this.LivrosLeitor.Remove(livro);
     }
 
-    public void ExibirDetalhes() // Listagem de leitor específico
+    public void DoarLivro(Leitor recebedor, Livro livroDoado)
     {
-        Console.WriteLine("----------------------------------");
-        Console.WriteLine($"Nome: {this.nome}");
-        Console.WriteLine($"CPF: {this.cpf} || Idade: {this.idade}");
-        Console.WriteLine($"Contato: {this.contato}");
-        if (LivrosLeitor.Count > 0)
-        {
-            Console.WriteLine($"Livros: {string.Join(", ", LivrosLeitor.Select(l => l.Titulo))}");
-        }
-        else
-        {
-            Console.WriteLine("Livros: Nenhum livro.");
-        }
-    }
+        if (recebedor == null)
+            throw new Exception("O leitor recebedor não foi encontrado.");
 
-    public void editarLeitor()
-    {
-        Console.WriteLine("Digite o que deseja alterar:");
-        Console.WriteLine("1 - Nome");
-        Console.WriteLine("2 - Idade");
-        Console.WriteLine("3 - Contato");
-        byte opcaoEditar = byte.TryParse(Console.ReadLine(), out byte result) ? result : (byte)0;
-        switch (opcaoEditar)
-        {
-            case 1:
-                Console.WriteLine("Digite o novo nome:");
-                string nomeNovo = Console.ReadLine();
-                this.nome = nomeNovo;
-                Console.WriteLine("Nome editado com sucesso!");
-                break;
+        if (livroDoado == null || !this.LivrosLeitor.Contains(livroDoado))
+            throw new Exception("O leitor doador não possui este livro para doar.");
 
-            case 2:
-                Console.WriteLine("Digite a nova idade:");
-                byte.TryParse(Console.ReadLine(), out byte idadeNova);
-                this.idade = idadeNova;
-                Console.WriteLine("Idade editada com sucesso!");
-                break;
-
-            case 3:
-                Console.WriteLine("Digite o novo contato:");
-                string contatoNovo = Console.ReadLine();
-                this.contato = contato;
-                Console.WriteLine("Contato editado com sucesso!");
-                break;
-
-            default:
-                Console.WriteLine("Opção inválida.");
-                break;
-        }
+        this.RemoverLivro(livroDoado);
+        recebedor.AdicionarLivro(livroDoado);
     }
 }
