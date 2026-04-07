@@ -1,52 +1,21 @@
 public class Menu
 {
-    List<string> opcoes = ["Leitor", "Livros", "Encerrar programa"];
-    List<string> opcoesLeitor = ["Adicionar", "Listar todos", "Exibir Leitor", "Editar leitor", "Excluir leitor", "Incluir livro", "Editar livro", "Doar", "Remover livro", "Procurar livro"];
-    List<string> opcoesLivro = ["Adicionar", "Listar", "Editar", "Remover"];
+    public List<string> opcoes { get; set; } = ["Leitor", "Livros", "Encerrar programa"];
+    public List<string> opcoesLeitor { get; set; } = ["Adicionar", "Listar todos", "Exibir Leitor", "Editar leitor", "Excluir leitor", "Incluir livro", "Editar livro", "Doar", "Remover livro", "Procurar livro"];
+    public List<string> opcoesLivro { get; set; } = ["Adicionar", "Listar", "Editar", "Remover"];
 
-    private short ExibirMenu(List<string> opcoes)
+    public List<string> MenuPrincipal()
     {
-        short opcaoEscolhida;
-
-        while (true)
-        {
-            Console.WriteLine("\nDigite o numero da sua opção");
-
-            for (int i = 0; i < opcoes.Count; i++)
-            {
-                Console.WriteLine($"{i + 1} - {opcoes[i]}");
-            }
-
-            Console.Write("Escolha uma opção: ");
-
-            if (!short.TryParse(Console.ReadLine(), out opcaoEscolhida))
-            {
-                Console.WriteLine("Digite um número válido.");
-                continue;
-            }
-
-            if (opcaoEscolhida < 1 || opcaoEscolhida > opcoes.Count)
-            {
-                Console.WriteLine("Opção fora do intervalo.");
-                continue;
-            }
-
-            return opcaoEscolhida;
-        }
+        return opcoes;
     }
 
-    public short MenuPrincipal()
+    public List<string> MenuLeitor()
     {
-        return ExibirMenu(opcoes);
+        return opcoesLeitor;
     }
 
-    public short MenuLeitor()
+    public List<string> MenuLivro()
     {
-        return ExibirMenu(opcoesLeitor);
-    }
-
-    public short MenuLivro()
-    {
-        return ExibirMenu(opcoesLivro);
+        return opcoesLivro;
     }
 }
