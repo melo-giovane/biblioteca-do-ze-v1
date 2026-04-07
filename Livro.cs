@@ -1,127 +1,135 @@
 namespace Biblioteca;
+
 public class Livro
 {
-public string Titulo;
-public string SubTitulo;
-public string Escritor;
-public string Editora;
-public string Genero;
-public int AnoPublicacao;
-public string TipoDaCapa;
-public int NumeroDePaginas;
-    public Livro()
+    private string _isbn;
+    private string _titulo;
+    private string _subTitulo;
+    private string _escritor;
+    private string _editora;
+    private string _genero;
+    private int _anoPublicacao;
+    private string _tipoDaCapa;
+    private int _numeroDePaginas;
+
+    public string Isbn
     {
-        Titulo = "";
-        SubTitulo = "";
-        Escritor = "";
-        Editora = "";
-        Genero = "";
-        AnoPublicacao = 0;
-        TipoDaCapa = "";
-        NumeroDePaginas = 0;
-    }
-    public Livro(string titulo, string subTitulo, string escritor, string editora, string genero, int anoPublicacao, string tipoDaCapa, int numeroDePaginas)
-    {
-        Titulo = titulo;
-        SubTitulo = subTitulo;
-        Escritor = escritor;
-        Editora = editora;
-        Genero = genero;
-        AnoPublicacao = anoPublicacao;
-        TipoDaCapa = tipoDaCapa;
-        NumeroDePaginas = numeroDePaginas;
+        get => _isbn;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value) || value.Trim().Length < 10)
+                throw new Exception("ISBN inválido. Deve conter ao menos 10 ou 13 caracteres.");
+            _isbn = value.Trim();
+        }
     }
 
-    public Livro CadastroLivro()
-{
-    Console.WriteLine("\n--- Cadastro de Livro ---");
-
-    Console.Write("Título: ");
-    string titulo = Console.ReadLine() ?? "";
-
-    Console.Write("Subtítulo: ");
-    string subTitulo = Console.ReadLine() ?? "";
-
-    Console.Write("Escritor: ");
-    string escritor = Console.ReadLine() ?? "";
-
-    Console.Write("Editora: ");
-    string editora = Console.ReadLine() ?? "";
-
-    Console.Write("Gênero: ");
-    string genero = Console.ReadLine() ?? "";
-
-    Console.Write("Ano de Publicação: ");
-    int.TryParse(Console.ReadLine(), out int ano);
-
-    Console.Write("Tipo da Capa: ");
-    string capa = Console.ReadLine() ?? "";
-
-    Console.Write("Número de Páginas: ");
-    int.TryParse(Console.ReadLine(), out int paginas);
-
-    return new Livro(titulo, subTitulo, escritor, editora, genero, ano, capa, paginas);
-}
-
-public void editarLivro()
+    public string Titulo
     {
-        Console.WriteLine("Digite o que deseja alterar:");
-        Console.WriteLine("1 - Título");
-        Console.WriteLine("2 - Subtítulo");
-        Console.WriteLine("3 - Escritor");
-        Console.WriteLine("4 - Editora");
-        Console.WriteLine("5 - Gênero");
-        Console.WriteLine("6 - Ano de Publicação");
-        Console.WriteLine("7 - Tipo da Capa");
-        Console.WriteLine("8 - Número de Páginas");
-
-        if (!int.TryParse(Console.ReadLine(), out int opcao))
+        get => _titulo;
+        set
         {
-            Console.WriteLine("Digite um número válido.");
-            return;
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("O título não pode ser vazio.");
+            _titulo = value.Trim();
         }
+    }
 
-        switch (opcao)
+    public string SubTitulo
+    {
+        get => _subTitulo;
+        set
         {
-            case 1:
-                Console.Write("Novo Título: ");
-                this.Titulo = Console.ReadLine() ?? this.Titulo;
-                break;
-            case 2:
-                Console.Write("Novo Subtítulo: ");
-                this.SubTitulo = Console.ReadLine() ?? this.SubTitulo;
-                break;
-            case 3:
-                Console.Write("Novo Escritor: ");
-                this.Escritor = Console.ReadLine() ?? this.Escritor;
-                break;
-            case 4:
-                Console.Write("Nova Editora: ");
-                this.Editora = Console.ReadLine() ?? this.Editora;
-                break;
-            case 5:
-                Console.Write("Novo Gênero: ");
-                this.Genero = Console.ReadLine() ?? this.Genero;
-                break;
-            case 6:
-                Console.Write("Novo Ano de Publicação: ");
-                int.TryParse(Console.ReadLine(), out int ano);
-                if (ano > 0)
-                    this.AnoPublicacao = ano;
-                break;
-            case 7:
-                Console.Write("Novo Tipo da Capa: ");
-                this.TipoDaCapa = Console.ReadLine() ?? this.TipoDaCapa;
-                break;
-            case 8:
-                Console.Write("Novo Número de Páginas: ");
-                int.TryParse(Console.ReadLine(), out int paginas);
-                if (paginas > 0)
-                    this.NumeroDePaginas = paginas;
-                break;
-            default:
-                Console.WriteLine("Opção inválida.");
-                break;
+            _subTitulo = string.IsNullOrWhiteSpace(value) ? "" : value.Trim();
         }
+    }
+
+    public string Escritor
+    {
+        get => _escritor;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("O escritor não pode ser vazio.");
+            _escritor = value.Trim();
+        }
+    }
+
+    public string Editora
+    {
+        get => _editora;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("A editora não pode ser vazia.");
+            _editora = value.Trim();
+        }
+    }
+
+    public string Genero
+    {
+        get => _genero;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("O gênero não pode ser vazio.");
+            _genero = value.Trim();
+        }
+    }
+
+    public int AnoPublicacao
+    {
+        get => _anoPublicacao;
+        set
+        {
+            if (value <= 1970 || value > DateTime.Now.Year)
+                throw new Exception("Ano de publicação inválido.");
+            _anoPublicacao = value;
+        }
+    }
+
+    public string TipoDaCapa
+    {
+        get => _tipoDaCapa;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("O tipo da capa não pode ser vazio.");
+            _tipoDaCapa = value.Trim();
+        }
+    }
+
+    public int NumeroDePaginas
+    {
+        get => _numeroDePaginas;
+        set
+        {
+            if (value <= 0)
+                throw new Exception("O número de páginas deve ser maior que zero.");
+            _numeroDePaginas = value;
+        }
+    }
+
+    public Livro(string isbn, string titulo, string subTitulo, string escritor, string editora, string genero, int ano, string capa, int paginas)
+    {
+        this.Isbn = isbn;
+        this.Titulo = titulo;
+        this.SubTitulo = subTitulo;
+        this.Escritor = escritor;
+        this.Editora = editora;
+        this.Genero = genero;
+        this.AnoPublicacao = ano;
+        this.TipoDaCapa = capa;
+        this.NumeroDePaginas = paginas;
+    }
+
+    public Livro() 
+    { 
+        _isbn = "";
+        _titulo = "";
+        _subTitulo = "";
+        _escritor = "";
+        _editora = "";
+        _genero = "";
+        _tipoDaCapa = "";
     }
 }

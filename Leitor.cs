@@ -2,12 +2,10 @@ namespace Biblioteca;
 
 public class Leitor
 {
-    // Backing fields (campos de suporte privados)
     private string _cpf;
     private string _nome;
     private byte _idade;
 
-    // Propriedades com validação
     public string Cpf
     {
         get => _cpf;
@@ -45,7 +43,6 @@ public class Leitor
 
     public List<Livro> LivrosLeitor { get; private set; } = new List<Livro>();
 
-    // Construtores
     public Leitor(string cpf, string nome, byte idade, string contato)
     {
         this.Cpf = cpf;
